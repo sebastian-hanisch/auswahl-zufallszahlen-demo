@@ -129,6 +129,19 @@ beste“ dann noch wert?** Unten folgen fünf Experimente, der Abschnitt **🚧 
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/gemeinsame-zufallszahlen-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Zwei Varianten eines Ablaufs vergleicht man am fairsten unter gleichen Bedingungen. In einer Simulation heißt das: Beide bekommen **dieselben Zufallszahlen**, also etwa dieselben Ankünfte. Bewegen sich ihre Ergebnisse dadurch gemeinsam, schwankt der **Unterschied** zwischen ihnen weniger.
+
+Davon hat nicht jedes Auswahlverfahren etwas. Wer die Schwankung der Unterschiede misst, kann mit weniger Läufen auskommen. Wer nur jede Variante für sich betrachtet, merkt davon beim Aufwand nichts. Wichtig ist außerdem, dass jede Zahl demselben Zweck dient. Und manche Zusagen setzen voraus, dass die Varianten **unabhängig** simuliert werden; dann sind sie mit gemeinsamen Zahlen nicht mehr bewiesen.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/gemeinsame-zufallszahlen-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert die Auswahl mit gemeinsamen Zufallszahlen", expanded=True):
     st.markdown(
         """
@@ -497,6 +510,29 @@ st.markdown("**Nicht gesagt wird:** dass gemeinsame Zufallszahlen in jedem Fall 
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/gemeinsame-zufallszahlen-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind $k$ Varianten, die in jedem Lauf gemeinsam oder unabhängig simuliert werden, ein Abstand $\delta$ und eine erste Stufe mit $n_0$ Läufen. Gesucht ist die Variante mit dem größten mittleren Ertrag (Kosten zählen als negativer Ertrag). Die Zusagen setzen normalverteilte, von Lauf zu Lauf unabhängige Zeilen voraus; mit gemeinsamen Zufallszahlen müssen die Einträge einer Zeile gemeinsam normal sein. Rinott und NSGS verlangen zusätzlich voneinander unabhängige Varianten.
+
+| Symbol | Bedeutung |
+|---|---|
+| $k$, $X_{ij}$, $\mu_i$ | Zahl der Varianten; Ertrag der Variante $i$ im Lauf $j$; sein Erwartungswert |
+| $\delta$, $\alpha$ | Abstand, ab dem ein Unterschied zählt; zugelassene Fehlerwahrscheinlichkeit, hier $0{,}05$ |
+| $n_0$, $r$, $\bar X_i(r)$ | Läufe der ersten Stufe; bisherige Zahl der Läufe; Mittel nach $r$ Läufen |
+| $S_{il}^2$, $S_i^2$ | Stichprobenvarianz der Differenzen zweier Varianten bzw. einer Variante für sich (erste Stufe) |
+| $\eta$, $h$ | Konstanten; das $h$ von KN und das von Rinott und NSGS sind verschiedene Zahlen |
+| $W_{il}(r)$, $W_{il}$ | Streichgrenze: mit $(r)$ bei KN, ohne bei NSGS |
+| $t$ | Quantil einer t-Verteilung, bei NSGS und NM-bonf zu verschiedenen Niveaus |
+| $N$, $N_i$ | Läufe je Variante insgesamt: bei NM-sph und NM-bonf für alle gleich, bei Rinott je Variante |
+| $e_{ij}$, $S^2$, $g$ | NM-sph: Residuen der ersten Stufe, gemeinsame Varianz aller Paardifferenzen und Konstante |
+| $\varepsilon$, $\Sigma$ | Greenhouse-Geisser-Maß für die Sphärizität; Kovarianzmatrix der Zeile |
+| $F$, $\rho$, $a$, $s_i$, $e_i$ | Experiment 5: gemeinsamer Faktor, eingestellte Korrelation, Ladung mit $a^2 = -\rho$, Vorzeichen ($-1$ bei der besten, sonst $+1$), eigenes Rauschen |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/gemeinsame-zufallszahlen-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Aufgabe.** $k$ Varianten, $X_{ij}$ der Ertrag (minus Kosten) von Variante $i$ im Lauf $j$. Die Zeilen $(X_{1j},\dots,X_{kj})$ sind für verschiedene $j$ unabhängig;
