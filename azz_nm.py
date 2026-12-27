@@ -1,4 +1,4 @@
-"""Zweistufige Verfahren für gemeinsame Zufallszahlen nach Nelson und Matejcik, zwei Fassungen (Original dieser Demo). Größerer Ertrag ist besser.
+"""Zwei zweistufige Verfahren für gemeinsame Zufallszahlen: Sphärizitätsfassung nach Nelson und Matejcik, Bonferroni-Fassung (Original dieser Demo). Größerer Ertrag ist besser.
 
 Beide bekommen in der ersten Stufe je Variante n0 Läufe, die Läufe Nummer j aller Varianten gehören zusammen (gemeinsam gezogen). Danach bekommen **alle**
 Varianten gleich viele Läufe N = max(n0, ⌈(c·S/δ)²⌉), gewählt wird das größte Gesamtmittel, Gleichstände zufällig.
@@ -7,8 +7,8 @@ Varianten gleich viele Läufe N = max(n0, ⌈(c·S/δ)²⌉), gewählt wird das 
   Residuen e_ij = Y_ij − Zeilenmittel − Spaltenmittel + Gesamtmittel; c = g ist das (1−α)-Quantil des Maximums von k−1 gemeinsam t-verteilten Größen mit
   (k−1)(n0−1) Freiheitsgraden und paarweiser Korrelation 1/2. Gelesen in den Tutorials von Goldsman und Nelson (1998) und Goldsman, Kim und Nelson (2005).
 * **Bonferroni-Fassung** (`bonf`): S = größte Standardabweichung einer Paardifferenz in der ersten Stufe; c = t-Quantil (n0−1 Freiheitsgrade) zum Niveau
-  1 − α/(k−1). **Diese Auswahlform ist für diese Demo selbst hergeleitet und an keiner Quelle gelesen** (gedruckt gesehen ist die Intervallfassung nach
-  Clark und Yang in einem Tutorial von Nakayama). Herleitung für normale, gemeinsam gezogene Zeilen: N hängt nur an den Streuungen der ersten Stufe, die bei
+  1 − α/(k−1). **Diese Auswahlform ist für diese Demo selbst hergeleitet** (gedruckt gesehen ist die Intervallfassung nach
+  Clark und Yang in einem Tutorial von Nakayama; Hong, Fan und Luo 2021, Abschnitt 3.1, nennen bei Clark und Yang 1986 das Bonferroni-Quantil). Herleitung für normale, gemeinsam gezogene Zeilen: N hängt nur an den Streuungen der ersten Stufe, die bei
   Normalverteilung unabhängig von den Mitteln sind; jeder Vergleich mit der besten irrt dann mit Wahrscheinlichkeit höchstens α/(k−1), zusammen höchstens α.
 
 Bei k = 2 fallen beide Fassungen zusammen. Zugesagt ist die PCS ≥ 1−α, wenn die beste mindestens δ vorn liegt (gemeinsam normale Zeilen, unabhängig von

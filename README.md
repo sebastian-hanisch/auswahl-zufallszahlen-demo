@@ -83,7 +83,7 @@ Gegenprobe zusammen, auch nicht mit 30 oder 3003 (`tests/test_schluesselraeume.p
 | **Rinott** | zweistufig, Umfang aus der Streuung je Verteilung | nein, setzt unabhängige Varianten voraus (dann PCS in der Indifferenzzone und PGS(δ) in allen Lagen; zur PGS: Eckman/Henderson, WSC 2018, Abschnitt 3.2) |
 | **NSGS** | einmal aussieben aus den Streuungen je Verteilung, dann Rinott-Stufe | nein, setzt unabhängige Varianten voraus; eine PGS-Zusage schreibt die Demo NSGS auch sonst nicht zu |
 | **NM-sph** (Nelson/Matejcik, Sphärizität) | zweistufig, eine gemeinsame Varianz aller Paardifferenzen, g aus der mehrdimensionalen t-Verteilung | ja, wenn alle Paardifferenzen gleich variabel sind; hier grob verletzt |
-| **NM-bonf** (Nelson/Matejcik, Bonferroni) | zweistufig, größte Varianz einer Paardifferenz, t-Quantil zu 1 − α/14 | ja: PCS in der Indifferenzzone. **Diese Auswahlform ist selbst hergeleitet und an keiner Quelle gelesen** (gedruckt gesehen: die Intervallfassung nach Clark/Yang bei Nakayama). Herleitung im 📐-Expander |
+| **NM-bonf** (Bonferroni-Fassung) | zweistufig, größte Varianz einer Paardifferenz, t-Quantil zu 1 − α/14 | ja: PCS in der Indifferenzzone. **Diese Auswahlform ist selbst hergeleitet** (gedruckt gesehen: die Intervallfassung nach Clark/Yang bei Nakayama; das Bonferroni-Quantil setzen nach [Hong, Fan und Luo 2021](https://arxiv.org/abs/2008.00249), Abschnitt 3.1, schon Clark und Yang 1986 ein). Herleitung im 📐-Expander |
 
 * Rinotts h, g und die t-Quantile werden selbst per Quadratur gerechnet (ohne scipy). KN, Rinott, die Konstante h, NSGS und die Anlage sind Kopien aus anderen Demos dieser
   Reihe (Herkunft im Modulkopf, mit Kopier-Test). Neu hier: der synchronisierte Ereignissimulator (`azz_synchron.py`) und die zwei NM-Fassungen (`azz_nm.py`).
@@ -165,8 +165,8 @@ größten mittleren Differenzvarianz (3,2,5), (c) die mit der kleinsten (4,3,3).
 * **NM-sph** verfehlt die Marke 95 % − 3 SE (10 000 Wiederholungen) gemeinsam nur in Zuordnung (b) mit n0 = 20 (94,05 % und 94,22 %); abgestimmt (94,77 % und 94,70 %) und in
   (a) und (c) nicht. Auch unabhängig liegt NM-sph in (b) bei δ = 5 abgestimmt darunter (93,77 % bei 4 000 Wiederholungen): Die Sphärizität ist auch ohne Kopplung verletzt.
   **Dass in (a) und (c) nichts messbar ist, belegt nicht, dass die Annahme gilt.**
-* Zur Literatur: Eine Übersicht von Kim und Nelson (WSC 2007, gelesen) nennt die Sphärizitätsfassung robust gegen Abweichungen bis k ≤ 20; die Kurzfassung von
-  Nelson/Matejcik 1995 (nur die Kurzfassung gelesen) nennt sie ohne Sphärizität möglicherweise leicht liberal. Welche Abweichungen „robust“ meint, ist hier nicht geprüft.
+* Zur Literatur: Nach der Übersicht von Kim und Nelson (WSC 2007) haben Nelson und Matejcik (1995) gezeigt, dass Verfahren mit der Sphärizitätsannahme bis k ≤ 20 robust
+  gegen Abweichungen davon sind, unter anderem weil die Annahme so wirkt, als wären alle Paarkorrelationen gleich ihrem Mittel. Die Originalarbeit ist hier nicht gelesen.
 
 ### Wo die Zusage bricht (konstruiert, synthetisch normal)
 
@@ -237,7 +237,7 @@ Frühere Rechnungen mit anderen Zufallsgeneratoren sind hier neu gemessen. Sie l
   dieser Demo gibt es keine zwei gleichen Spalten (größte Korrelation 0,9995).
 * Die Auswahlform von NM-bonf ist selbst hergeleitet; Rinott (1978), Kim/Nelson (2001), Nelson/Swann/Goldsman/Song (2001), Nelson/Matejcik (1995) und Clark/Yang (1986) sind
   nicht gelesen. Gelesen: Kim/Nelson (WSC 2007), Goldsman/Nelson (WSC 1998); teilweise: Goldsman/Kim/Nelson (WSC 2005), Eckman/Henderson (WSC 2018 und ein
-  Arbeitspapier zu Zusagen mit fester Sicherheit), Nakayama.
+  Arbeitspapier zu Zusagen mit fester Sicherheit), Nakayama, Hong/Fan/Luo (2021, Abschnitt 3.1).
 * Gemeinsame Zufallszahlen helfen nicht in jedem Fall: In einer Aufgabe von [stichprobenbaum-demo](https://github.com/sebastian-hanisch/stichprobenbaum-demo) wählen
   gemeinsame Szenarien häufiger falsch als eigene (das betrifft die Güte der Wahl, nicht die Zahl der Läufe eines Auswahlverfahrens). Den Mechanismus selbst zeigen
   [gekoppelte-ziehungen-demo](https://github.com/sebastian-hanisch/gekoppelte-ziehungen-demo) und [output-analysis-demo](https://github.com/sebastian-hanisch/output-analysis-demo).

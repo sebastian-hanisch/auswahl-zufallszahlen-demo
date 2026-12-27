@@ -49,7 +49,7 @@ def alle_lagen():
 # --- Beschriftungen -----------------------------------------------------------------------------------------------------------------------------
 VERFAHREN_NAMEN = {"kn": "KN", "nsgs": "NSGS", "rinott": "Rinott", "nm_sph": "NM-sph", "nm_bonf": "NM-bonf"}
 VERFAHREN_LANG = {"kn": "KN (Kim und Nelson)", "nsgs": "NSGS (Nelson, Swann, Goldsman, Song)", "rinott": "Rinott",
-                  "nm_sph": "NM-sph (Nelson/Matejcik, Sphärizität)", "nm_bonf": "NM-bonf (Nelson/Matejcik, Bonferroni)"}
+                  "nm_sph": "NM-sph (Nelson/Matejcik, Sphärizität)", "nm_bonf": "NM-bonf (Bonferroni-Fassung)"}
 # Kennzeichen, wo ein Verfahren an der Anlage außerhalb seiner Voraussetzungen läuft (leer: nicht)
 AUSSERHALB = {"kn": "", "nsgs": "mit gemeinsamen Zahlen außerhalb der Voraussetzung (verlangt unabhängige Varianten)",
               "rinott": "mit gemeinsamen Zahlen außerhalb der Voraussetzung (verlangt unabhängige Varianten)",

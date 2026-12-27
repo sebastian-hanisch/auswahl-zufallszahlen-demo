@@ -187,8 +187,8 @@ indifference zone): Zugesagt wird die PCS ≥ 95 %, **wenn die beste mindestens 
           "unabhängige Varianten voraus; eine PGS-Zusage schreibt die Demo NSGS auch sonst nicht zu"),
          ("NM-sph (Nelson/Matejcik, Sphärizität)", "zweistufig, **eine** gemeinsame Varianz aller Paardifferenzen; alle bekommen gleich viele Läufe", "ja, aber nur, "
           "wenn alle Paardifferenzen gleich variabel sind (Sphärizität); PCS in der Indifferenzzone"),
-         ("NM-bonf (Nelson/Matejcik, Bonferroni)", "zweistufig, die **größte** Varianz einer Paardifferenz; alle bekommen gleich viele Läufe", "ja: PCS in der "
-          "Indifferenzzone; diese Auswahlform ist selbst hergeleitet, an keiner Quelle gelesen")],
+         ("NM-bonf (Bonferroni-Fassung)", "zweistufig, die **größte** Varianz einer Paardifferenz; alle bekommen gleich viele Läufe", "ja: PCS in der "
+          "Indifferenzzone; diese Auswahlform ist selbst hergeleitet")],
         columns=["Verfahren", "was es macht", "Zusage mit gemeinsamen Zufallszahlen (je Zeile gemeinsam normal)"]))
     st.caption("Die Zusagen gelten für normalverteilte Läufe, die von Lauf zu Lauf unabhängig sind. Die Kosten dieser Anlage sind nicht normal verteilt "
                f"(rechtsschief, Schiefe der Kosten von (3,3,4): {zahl(K['schiefe_334'], 1)}). Alle Verfahren **maximieren** Erträge (Ertrag = minus Kosten); "
@@ -451,9 +451,9 @@ _tabelle(pd.DataFrame([{
     "Verfahren": C.VERFAHREN_NAMEN[z["verfahren"]],
     **{f"{C.SCHEMA_NAMEN[s]}: Läufe, Wahl": f"{ganz(z[s]['laeufe'])}, {z[s]['wahl']}" + (" (beste)" if z[s]["richtig"] else "") for s in C.SCHEMATA},
 } for z in einzel4]))
-st.caption("Vorgerechnete Quoten (eigener Zufalls-Seed). Zur Literatur: Eine Übersicht von Kim und Nelson (Winter Simulation Conference 2007, gelesen) nennt die "
-           "Sphärizitätsfassung robust gegen Abweichungen bis k ≤ 20; die Kurzfassung der Originalarbeit von Nelson und Matejcik (nur die Kurzfassung gelesen) nennt "
-           "sie ohne Sphärizität möglicherweise leicht liberal. Welche Abweichungen „robust“ meint, ist hier nicht geprüft.")
+st.caption("Vorgerechnete Quoten (eigener Zufalls-Seed). Zur Literatur: Nach der Übersicht von Kim und Nelson (Winter Simulation Conference 2007) haben Nelson und "
+           "Matejcik (1995) gezeigt, dass Verfahren mit der Sphärizitätsannahme bis k ≤ 20 robust gegen Abweichungen davon sind, unter anderem weil die Annahme so wirkt, als "
+           "wären alle Paarkorrelationen gleich ihrem Mittel. Die Originalarbeit ist hier nicht gelesen.")
 
 st.markdown("---")
 
@@ -570,7 +570,7 @@ $$S^2 = \frac{2\sum_{i,j} e_{ij}^2}{(k-1)(n_0-1)}, \qquad N = \max\left(n_0,\ \l
 $g$ ist das $(1-\alpha)$-Quantil von $\max_{i<k} T_i$, wobei $T$ mehrdimensional t-verteilt mit $(k-1)(n_0-1)$ Freiheitsgraden und Korrelationen $1/2$ ist. Gültig,
 wenn $\operatorname{Var}(X_i - X_l)$ für alle Paare gleich ist (Sphärizität).
 
-**NM-bonf** (selbst hergeleitet, nicht an einer Quelle gelesen): $t$ zum Niveau $1 - \alpha/(k-1)$ mit $n_0 - 1$ Freiheitsgraden,
+**NM-bonf** (Auswahlform selbst hergeleitet; das Bonferroni-Quantil setzen nach Hong, Fan und Luo 2021 schon Clark und Yang 1986 ein): $t$ zum Niveau $1 - \alpha/(k-1)$ mit $n_0 - 1$ Freiheitsgraden,
 
 $$N = \max\left(n_0,\ \left\lceil (t\,\max_{i<l} S_{il}/\delta)^2 \right\rceil\right)$$
 
@@ -586,7 +586,8 @@ $$\varepsilon = \frac{(\operatorname{tr} M)^2}{(k-1)\,\operatorname{tr}(M^2)}$$
 
 **Literatur** (Lesestufe in der README): Kim und Nelson, Winter Simulation Conference 2007 (gelesen); Goldsman und Nelson, Winter Simulation Conference 1998
 (gelesen, NM-sph); Goldsman, Kim und Nelson, Winter Simulation Conference 2005 (teilweise gelesen); Eckman und Henderson, Winter Simulation Conference 2018
-und ihr Arbeitspapier zu Zusagen mit fester Sicherheit (beide teilweise gelesen). Die Originalarbeiten von Rinott (1978), Kim/Nelson (2001), Nelson/Swann/Goldsman/Song (2001), Nelson/Matejcik (1995) und Clark/Yang (1986)
+und ihr Arbeitspapier zu Zusagen mit fester Sicherheit (beide teilweise gelesen); Hong, Fan und Luo, „Review on Ranking and Selection“, arXiv:2008.00249, 2021
+(Abschnitt 3.1 gelesen). Die Originalarbeiten von Rinott (1978), Kim/Nelson (2001), Nelson/Swann/Goldsman/Song (2001), Nelson/Matejcik (1995) und Clark/Yang (1986)
 sind nicht gelesen.
         """
     )
